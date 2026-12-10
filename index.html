@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6ff">
+  <title>MADEx 2026 — Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="api.js" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand-wrap">
+        <div class="brand">MADEx 2026</div>
+        <div class="subtitle">REGISTRATION</div>
+      </div>
+      <button class="mode" id="themeBtn" type="button">☾ DARK</button>
+    </header>
+
+    <main class="card">
+      <div class="head">
+        <div>
+          <div class="eyebrow">REGISTRATION MANAGEMENT</div>
+          <h1 class="heading">Student Registration</h1>
+        </div>
+        <div class="count-box">
+          <small>TOTAL IN INFORMATION</small>
+          <strong id="recordCount">0</strong>
+        </div>
+      </div>
+
+      <div class="connect">
+        <div>
+          <strong>Google Sheets</strong>
+          <small id="connectionStatus">Sign in to access registration records</small>
+        </div>
+        <div class="connect-actions">
+          <button class="btn" id="connectBtn" type="button">Connect Google</button>
+          <button class="btn secondary hidden" id="disconnectBtn" type="button">Disconnect</button>
+        </div>
+      </div>
+
+      <section id="registrationForm" class="hidden">
+        <div class="field search-field">
+          <label for="studentId">Student Number</label>
+          <div class="searchrow">
+            <input id="studentId" class="student-id" inputmode="numeric" autocomplete="off"
+              maxlength="13" placeholder="2021-07-00227" aria-describedby="studentIdHint">
+            <button class="btn secondary" id="searchBtn" type="button">Search</button>
+          </div>
+          <div class="inline-note" id="studentIdHint">Enter the student number, then click Search.</div>
+        </div>
+
+        <div class="sectionbar"><strong>Student Information</strong></div>
+        <div class="fields">
+          <div class="field">
+            <label for="studentName">Student Name</label>
+            <input id="studentName" placeholder="Auto-filled after search" readonly>
+          </div>
+          <div class="field">
+            <label for="course">Course</label>
+            <input id="course" placeholder="Auto-filled after search" readonly>
+          </div>
+
+          <div class="field wide compact-three">
+            <div class="field">
+              <label for="section">Section</label>
+              <input id="section" placeholder="Enter section">
+            </div>
+            <div class="field">
+              <label for="age">Age</label>
+              <input id="age" type="number" min="1" inputmode="numeric" placeholder="Enter age">
+            </div>
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender">
+                <option value="">Select gender</option>
+                <option>Male</option>
+                <option>Female</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field wide compact-three">
+            <div class="field">
+              <label for="contactNo">Contact Number</label>
+              <input id="contactNo" type="tel" inputmode="tel" placeholder="Enter contact number">
+            </div>
+            <div class="field">
+              <label for="paymentStatus">Payment Status</label>
+              <select id="paymentStatus">
+                <option value="">Select payment status</option>
+                <option>Initial</option>
+                <option>2nd Payment</option>
+                <option>3rd Payment</option>
+                <option>Full Payment</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="batch">Batch</label>
+              <select id="batch">
+                <option value="">Select batch</option>
+                <option>Batch 1</option>
+                <option>Batch 2</option>
+                <option>Batch 3</option>
+                <option value="__OTHER__">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field wide hidden" id="otherStatusWrap">
+            <label for="otherStatus">Specify Other Payment Status</label>
+            <input id="otherStatus" placeholder="Type payment status">
+          </div>
+          <div class="field wide hidden" id="otherBatchWrap">
+            <label for="otherBatch">Add New Batch</label>
+            <input id="otherBatch" placeholder="Enter new batch name">
+          </div>
+        </div>
+
+        <div class="sectionbar"><strong>Payment Details</strong></div>
+        <div class="payment-grid">
+          <div class="payment-card">
+            <h3>1st Payment</h3>
+            <label for="payment1">Amount</label>
+            <div class="currency-wrap"><span>₱</span><input id="payment1" class="payment-amount" inputmode="decimal" placeholder="0.00"></div>
+          </div>
+          <div class="payment-card">
+            <h3>2nd Payment</h3>
+            <label for="payment2">Amount</label>
+            <div class="currency-wrap"><span>₱</span><input id="payment2" class="payment-amount" inputmode="decimal" placeholder="0.00"></div>
+          </div>
+          <div class="payment-card">
+            <h3>3rd Payment</h3>
+            <label for="payment3">Amount</label>
+            <div class="currency-wrap"><span>₱</span><input id="payment3" class="payment-amount" inputmode="decimal" placeholder="0.00"></div>
+          </div>
+        </div>
+
+        <div class="total-box">
+          <span>TOTAL AMOUNT PAID BY THIS STUDENT</span>
+          <strong id="totalPaid">₱0.00</strong>
+        </div>
+
+        <div class="sectionbar"><strong>Additional Details</strong></div>
+        <div class="fields">
+          <div class="field wide compact-three">
+            <div class="field">
+              <label for="busNo">Bus No.</label>
+              <input id="busNo" placeholder="Enter bus number">
+            </div>
+            <div class="field">
+              <label for="busCount">Total Inside the Bus</label>
+              <input id="busCount" value="0" readonly aria-readonly="true">
+            </div>
+            <div class="field">
+              <label for="team">Team</label>
+              <select id="team">
+                <option value="">Select team</option>
+                <option value="__OTHER__">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field wide hidden" id="otherTeamWrap">
+            <label for="otherTeam">Add New Team</label>
+            <input id="otherTeam" placeholder="Enter new team name">
+          </div>
+          <div class="field wide">
+            <label for="remarks">Other Remarks</label>
+            <textarea id="remarks" placeholder="Enter other remarks"></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="saveBtn" type="button" disabled>SUBMIT</button>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+    <p class="foot">MADEx 2026 Registration · Authorized access to student records</p>
+  </div>
+</body>
+</html>
